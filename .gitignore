@@ -1,0 +1,9 @@
+# 빌드 결과 (GitHub Actions가 직접 빌드)
+site/
+__pycache__/
+# 작업 메모·로컬 경로가 들어 있는 파일은 올리지 않음
+CLAUDE.md
+배포안내.md
+.claude/
+.env
+*.local.*
