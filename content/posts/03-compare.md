@@ -7,6 +7,7 @@ level: 일반 원리
 summary: 원하는 것이 '무선 연결'인지 '안드로이드 앱'인지 '큰 화면'인지에 따라 답이 갈립니다. 목적별로 고르는 기준을 정리했습니다.
 sources: Apple CarPlay 지원 차량 목록|https://www.apple.com/ios/carplay/available-models/ ; Android Auto 공식 안내|https://www.android.com/auto/
 related: what-is-car-android-allinone, five-minute-fit-check, wireless-adapter-setup
+affiliate: 카플레이 AI 박스, 무선 카플레이 어댑터, 차량용 안드로이드 헤드유닛
 ---
 ## 먼저 질문 세 개
 

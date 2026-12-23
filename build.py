@@ -13,6 +13,9 @@ SITE_DESC = "차량용 안드로이드 올인원 기기(AI 박스·교체형 헤
 BASE = ""
 if "--base" in sys.argv:
     BASE = sys.argv[sys.argv.index("--base") + 1].rstrip("/")
+# 애드센스: 게시자 ID를 받기 전까지 비워 둠. 비어 있으면 광고 자리에 주석만 남김.
+ADSENSE_CLIENT = ""  # 예: "ca-pub-..." (아직 넣지 않음)
+DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 CATS = ["기초", "AI 박스 설정", "헤드유닛 설치", "문제 해결"]
 CAT_SLUG = {"기초": "basics", "AI 박스 설정": "aibox", "헤드유닛 설치": "headunit", "문제 해결": "trouble"}
 
@@ -104,6 +107,24 @@ def src_html(sources):
     return out
 
 
+def ad_slot(name):
+    """광고 자리. 실제 광고 코드는 ADSENSE_CLIENT를 정한 뒤 여기에만 넣는다."""
+    if not ADSENSE_CLIENT:
+        return f"<!-- AD_SLOT:{name} (애드센스 승인 후 코드 넣을 자리) -->"
+    return f'<div class="ad" data-slot="{name}"><!-- 애드센스 광고 단위 코드 --></div>'
+
+
+def affiliate_html(keys, links):
+    items = "".join(
+        f'<li><a href="{html.escape(links[k])}" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 \'{html.escape(k)}\' 검색 결과 보기</a></li>'
+        for k in keys if k in links)
+    if not items:
+        return ""
+    return (f'<section class="aff"><h2>관련 제품 찾아보기</h2><ul>{items}</ul>'
+            '<p class="small">검색 결과로 연결되는 링크입니다. 이 사이트는 검색 결과 속 제품을 직접 써 보거나 호환을 확인하지 않았습니다. '
+            '내 차·내 기기와 맞는지는 상세페이지와 판매자에게 꼭 확인하세요.</p></section>')
+
+
 def page(title, desc, body, rel="", canonical="", jsonld=None):
     can = f'<link rel="canonical" href="{BASE}/{canonical}">' if BASE else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -148,6 +169,8 @@ def build():
     for n, p in enumerate(posts, 1):
         p["no"] = n
     by_slug = {p["slug"]: p for p in posts}
+    lf = ROOT / "content/affiliate_links.json"
+    aff_links = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
 
     for p in posts:
         body_html, toc = md(p["body"])
@@ -155,6 +178,9 @@ def build():
         src = src_html(p["sources"])
         related = [by_slug[s.strip()] for s in p.get("related", "").split(",") if s.strip() in by_slug]
         rel_html = "".join(f'<li><a href="{r["slug"]}.html">{html.escape(r["title"])}</a></li>' for r in related)
+        aff_keys = [k.strip() for k in p.get("affiliate", "").split(",") if k.strip()]
+        aff = affiliate_html(aff_keys, aff_links)
+        disc = f'<p class="disclosure">{DISCLOSURE}</p>' if aff else ""
         idx = posts.index(p)
         prev_ = posts[idx - 1] if idx > 0 else None
         next_ = posts[idx + 1] if idx + 1 < len(posts) else None
@@ -165,11 +191,15 @@ def build():
             pn += f'<a class="next" href="{next_["slug"]}.html">{html.escape(next_["title"])} →</a>'
         content = f"""<article class="post">
 <p class="crumb"><a href="../index.html">홈</a> › <a href="../index.html#{CAT_SLUG[p['category']]}">{p['category']}</a></p>
+{disc}
 <h1>{html.escape(p['title'])}</h1>
 <p class="meta">{p['no']:02d}번 글 · 최종 점검 {p['updated']} · 확인 수준: {html.escape(p.get('level','일반 원리'))}</p>
 <p class="lead">{inline(p['summary'])}</p>
 <nav class="toc"><strong>목차</strong><ol>{toc_html}</ol></nav>
+{ad_slot("post-top")}
 {body_html}
+{aff}
+{ad_slot("post-bottom")}
 <section class="src"><h2>출처·더 볼 곳</h2><ul>{src}</ul>
 <p class="small">이 글은 위 자료와 일반적인 기기 구조를 바탕으로 직접 정리했습니다. 특정 제품·차종의 호환 여부는 단정하지 않습니다.</p></section>
 {f'<section class="rel"><h2>함께 보면 좋은 글</h2><ul>{rel_html}</ul></section>' if rel_html else ''}

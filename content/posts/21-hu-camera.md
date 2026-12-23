@@ -7,6 +7,7 @@ level: 일반 원리 (카메라 방식마다 다름)
 summary: 후방카메라가 안 나오거나 화면이 흐를 때, 대부분은 신호 방식·후진 신호·설정 세 가지 중 하나입니다.
 sources: 본체·카메라 동봉 설명서 (입력 방식 표기) ; 차량 사용설명서 (후방카메라 항목)
 related: headunit-wiring-basics, headunit-prep-parts, headunit-keep-oem-features
+affiliate: 차량용 후방카메라
 ---
 ## 순정 카메라를 살릴까, 새로 달까
 

@@ -7,6 +7,7 @@ level: 일반 원리
 summary: 케이블 → 포트 → 전원 → 발열 → 소프트웨어 순서로 하나씩 바꿔 보면 원인을 좁힐 수 있습니다. 증상 기록 양식도 함께 드립니다.
 sources: Apple CarPlay 지원 차량 목록|https://www.apple.com/ios/carplay/available-models/ ; Android 도움말 (문제 해결)|https://support.google.com/android/
 related: freeze-heat, aibox-first-setup, firmware-update-safely
+affiliate: 카플레이 USB 데이터 케이블
 ---
 ## 원칙: 한 번에 하나만 바꾸기
 

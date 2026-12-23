@@ -7,6 +7,7 @@ level: 일반 원리
 summary: 무음, 한쪽 스피커만 나옴, 엔진 회전에 따라 '위잉' 잡음. 증상별로 원인 후보를 좁히는 순서를 정리했습니다.
 sources: Android 도움말 (소리 설정)|https://support.google.com/android/ ; 본체·앰프 동봉 배선도
 related: aibox-audio-settings, headunit-wiring-basics, headunit-keep-oem-features
+affiliate: 그라운드 루프 아이솔레이터
 ---
 ## 먼저 기기 종류부터
 

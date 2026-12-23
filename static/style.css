@@ -38,3 +38,6 @@ code{background:var(--acc2);padding:1px 5px;border-radius:4px;font-size:.92em}
 .pn{display:flex;justify-content:space-between;gap:12px;margin:32px 0;font-size:15px}.pn .next{margin-left:auto;text-align:right}
 .foot{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;padding-bottom:40px}
 @media(max-width:560px){body{font-size:16px}.hero h1{font-size:25px}.post h1{font-size:23px}.top nav a{margin-left:10px;font-size:14px}}
+.disclosure{margin:12px 0 4px;padding:10px 14px;border:2px solid var(--warnl);background:var(--warn);border-radius:8px;font-weight:700;font-size:15px}
+.aff{margin-top:36px;padding:4px 18px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.aff h2{font-size:18px}
+.ad{margin:24px 0;min-height:90px}

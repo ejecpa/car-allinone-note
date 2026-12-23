@@ -7,6 +7,7 @@ level: 일반 원리
 summary: 배선 하네스를 쓰더라도 각 선의 의미를 알아야 '시동 꺼도 안 꺼짐', '설정이 매번 초기화' 같은 문제를 고칠 수 있습니다.
 sources: 차량 사용설명서의 배터리 분리·퓨즈 안내 ; 본체·하네스 동봉 배선도
 related: headunit-prep-parts, headunit-camera, no-sound-noise
+affiliate: 내장재 분리 공구, 전기 절연 테이프
 ---
 ## 핵심 전원선 세 가지
 

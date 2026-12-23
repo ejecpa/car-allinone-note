@@ -7,6 +7,7 @@ level: 일반 원리 (메뉴 이름은 제품마다 다름)
 summary: 처음 꽂을 때 순서만 지켜도 '인식 안 됨' 문의의 상당수를 피할 수 있습니다. 시동, 포트, 기존 아이폰 연결 정리, 기본 설정 순서로 따라 하세요.
 sources: Apple CarPlay 소개|https://www.apple.com/ios/carplay/ ; Apple CarPlay 지원 차량 목록|https://www.apple.com/ios/carplay/available-models/
 related: aibox-how-it-works, aibox-google-account-apps, reboot-disconnect-check
+affiliate: 카플레이 USB 데이터 케이블
 ---
 ## 준비
 

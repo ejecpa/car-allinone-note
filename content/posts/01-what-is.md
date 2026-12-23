@@ -7,6 +7,7 @@ level: 일반 원리
 summary: AI 박스, 교체형 헤드유닛, 무선 어댑터, 거치형 모니터. 이름은 비슷해도 꽂는 곳과 필요한 차량 조건이 전부 다릅니다.
 sources: Apple CarPlay 지원 차량 목록|https://www.apple.com/ios/carplay/available-models/ ; Android Auto 공식 안내|https://www.android.com/auto/
 related: aibox-how-it-works, aibox-vs-headunit-vs-adapter, five-minute-fit-check
+affiliate: 카플레이 AI 박스, 무선 카플레이 어댑터, 차량용 안드로이드 헤드유닛
 ---
 ## 왜 헷갈리는가
 

@@ -7,6 +7,7 @@ level: 일반 원리 (차종마다 부품이 다름)
 summary: 본체만 사면 끝이 아닙니다. 차종 맞춤 프레임, 배선 하네스, 캔버스 디코더, 안테나 변환 젠더까지 무엇이 왜 필요한지 정리했습니다.
 sources: 차량 보증서·제조사 보증 안내 ; 한국소비자원|https://www.kca.go.kr
 related: headunit-wiring-basics, headunit-keep-oem-features, aibox-vs-headunit-vs-adapter
+affiliate: 내장재 분리 공구, 전기 절연 테이프
 ---
 ## 기본 구성
 

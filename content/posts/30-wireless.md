@@ -7,6 +7,7 @@ level: 일반 원리 (제품마다 다름)
 summary: 무선 어댑터는 폰과 블루투스로 짝을 맺고 와이파이로 화면을 보냅니다. 첫 연결, 차량 여러 대·폰 여러 대 쓰기, 끊김 줄이는 설정을 정리했습니다.
 sources: Apple CarPlay 소개|https://www.apple.com/ios/carplay/ ; Android Auto 고객센터 (무선 연결)|https://support.google.com/androidauto/ ; Apple CarPlay 지원 차량 목록|https://www.apple.com/ios/carplay/available-models/
 related: aibox-vs-headunit-vs-adapter, aibox-bluetooth-call, headunit-carplay-aa
+affiliate: 무선 카플레이 어댑터, 차량용 무선충전 거치대
 ---
 ## 동작 방식
 
