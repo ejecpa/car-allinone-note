@@ -7,3 +7,6 @@ CLAUDE.md
 .claude/
 .env
 *.local.*
+stock_test/
+stock_higgsfield/
+stock_antigravity/
