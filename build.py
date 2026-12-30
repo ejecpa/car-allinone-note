@@ -13,8 +13,9 @@ SITE_DESC = "차량용 안드로이드 올인원 기기(AI 박스·교체형 헤
 BASE = ""
 if "--base" in sys.argv:
     BASE = sys.argv[sys.argv.index("--base") + 1].rstrip("/")
-# 애드센스: 게시자 ID를 받기 전까지 비워 둠. 비어 있으면 광고 자리에 주석만 남김.
-ADSENSE_CLIENT = ""  # 예: "ca-pub-..." (아직 넣지 않음)
+# 애드센스 코드: 받은 그대로 모든 페이지 <head>에 넣음(404 제외: 내용 없는 화면에는 구글 광고 금지). 본문 속 광고 단위는 아직 없음.
+ADSENSE_HEAD = """<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5219579448041317"
+     crossorigin="anonymous"></script>"""
 DISCLOSURE = "이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 CATS = ["기초", "AI 박스 설정", "헤드유닛 설치", "문제 해결"]
 CAT_SLUG = {"기초": "basics", "AI 박스 설정": "aibox", "헤드유닛 설치": "headunit", "문제 해결": "trouble"}
@@ -108,10 +109,8 @@ def src_html(sources):
 
 
 def ad_slot(name):
-    """광고 자리. 실제 광고 코드는 ADSENSE_CLIENT를 정한 뒤 여기에만 넣는다."""
-    if not ADSENSE_CLIENT:
-        return f"<!-- AD_SLOT:{name} (애드센스 승인 후 코드 넣을 자리) -->"
-    return f'<div class="ad" data-slot="{name}"><!-- 애드센스 광고 단위 코드 --></div>'
+    """본문 속 광고 자리. 애드센스 승인 뒤 광고 단위를 만들면 여기에 넣는다. 지금은 주석만 남긴다."""
+    return f"<!-- AD_SLOT:{name} (애드센스 승인 후 코드 넣을 자리) -->"
 
 
 def affiliate_html(keys, links):
@@ -125,7 +124,7 @@ def affiliate_html(keys, links):
             '내 차·내 기기와 맞는지는 상세페이지와 판매자에게 꼭 확인하세요.</p></section>')
 
 
-def page(title, desc, body, rel="", canonical="", jsonld=None):
+def page(title, desc, body, rel="", canonical="", jsonld=None, ads=True):
     can = f'<link rel="canonical" href="{BASE}/{canonical}">' if BASE else ""
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     full_title = title if title == SITE_NAME else f"{title} | {SITE_NAME}"
@@ -142,6 +141,7 @@ def page(title, desc, body, rel="", canonical="", jsonld=None):
 {can}
 <link rel="stylesheet" href="{rel}static/style.css">
 {ld}
+{ADSENSE_HEAD if ads else ""}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -153,7 +153,7 @@ def page(title, desc, body, rel="", canonical="", jsonld=None):
 </main>
 <footer class="wrap foot">
 <p>{SITE_NAME}는 특정 제조사·판매처와 관계없는 개인 정리 사이트입니다. 제품명·상표는 설명을 위해서만 쓰며 각 권리자에게 있습니다.</p>
-<p>호환 정보는 제품·차량 연식·펌웨어에 따라 달라집니다. 구매·설치 전 판매처와 공식 자료로 다시 확인하세요. <a href="{rel}about.html">운영 원칙</a></p>
+<p>호환 정보는 제품·차량 연식·펌웨어에 따라 달라집니다. 구매·설치 전 판매처와 공식 자료로 다시 확인하세요. <a href="{rel}about.html">운영 원칙</a> · <a href="{rel}privacy.html">개인정보 처리방침</a></p>
 </footer>
 </body>
 </html>
@@ -243,9 +243,9 @@ def build():
     # 404는 어느 깊이의 주소에서도 뜨므로 절대 경로가 필요함 (BASE 없으면 루트 기준)
     root = (BASE + "/") if BASE else "/"
     (SITE / "404.html").write_text(page("페이지를 찾을 수 없습니다", SITE_DESC,
-        f'<article class="post"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 글입니다. <a href="{root}index.html">홈으로</a></p></article>', root), encoding="utf-8")
+        f'<article class="post"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 글입니다. <a href="{root}index.html">홈으로</a></p></article>', root, ads=False), encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")  # GitHub Pages가 Jekyll로 가공하지 않게
-    urls = [""] + ["compat.html", "about.html"] + [f"posts/{p['slug']}.html" for p in posts]
+    urls = [""] + ["compat.html", "about.html", "privacy.html"] + [f"posts/{p['slug']}.html" for p in posts]
     if BASE:
         sm = "".join(f"<url><loc>{BASE}/{u}</loc></url>" for u in urls)
         (SITE / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>', encoding="utf-8")
